@@ -88,8 +88,6 @@ http://localhost:8889
 
 ## API overview
 
-> Update route names if your implementation uses different prefixes.
-
 ### Auth
 
 **POST** `/api/register`
@@ -115,11 +113,14 @@ Create a quiz
 }
 ```
 
-**GET** `/api/quizzes?page=0`  
+**GET** `/api/quizzes?page={number}`  
 Get paginated quizzes
 
 **GET** `/api/quizzes/{id}`  
 Get quiz details by ID
+
+**GET** `/api/quizzes/completed?page={number}`  
+Get paginated completed quizzes by the authenticated user
 
 **POST** `/api/quizzes/{id}/solve`  
 Submit an answer
@@ -147,6 +148,9 @@ Wrong answer response:
   "feedback": "Wrong answer! Please, try again."
 }
 ```
+**DELETE** `/api/quizzes/{id}`  
+Delete a quiz by its id. The authenticated user must be the author of the target quiz.
+
 
 ## Validation notes (typical)
 
