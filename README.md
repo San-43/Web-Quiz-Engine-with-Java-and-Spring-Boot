@@ -83,7 +83,7 @@ With Maven:
 Default address:
 
 ```text
-http://localhost:8080
+http://localhost:8889
 ```
 
 ## API overview
